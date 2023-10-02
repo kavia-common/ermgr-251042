@@ -1,0 +1,13 @@
+[Unit]
+Description=Essos Resource Mgr
+After=basic.target
+Before=dsmgr.service audioserver.service tvserver.service
+
+[Service]
+Type=simple
+Environment="XDG_RUNTIME_DIR=/run"
+ExecStart=/usr/bin/ermgr
+Restart=always
+
+[Install]
+WantedBy=ui-init.target
